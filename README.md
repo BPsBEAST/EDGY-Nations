@@ -1,35 +1,23 @@
-# EDGY Nations
+# EDGY Nations — World Domination
 
-**Conquer. Strategize. Rule.**
+Alpha 0.2 — Classic World. Jogo de conquista mundial por turnos inspirado no RISK clássico, com identidade visual própria. Sem dependências externas; abrir index.html num browser moderno.
 
-Jogo de estratégia territorial por turnos inspirado em jogos de tabuleiro de conquista. Alpha 0.1: campanha single-player local, sem dependências externas.
+## Regras
+- 42 territórios em seis continentes; mapa geográfico esquemático original, não cartografia exata.
+- 2–6 jogadores (um humano, restantes IA). Distribuição inicial aleatória de territórios e tropas; modo de dois jogadores simplificado, sem exército neutro.
+- Reforços: máximo entre 3 e o número de territórios dividido por 3 (arredondado para baixo), acrescido dos bónus continentais.
+- Bónus: América do Norte +5, América do Sul +2, Europa +5, África +3, Ásia +7, Oceânia +2.
+- Fases: distribuir reforços, atacar e fortificar. Atacar por dados (até 3 contra 2, defesa vence empates). Ataque total opcional. Transferência automática mínima após conquista.
+- Uma fortificação por turno, entre territórios próprios ligados por caminho próprio, deixando uma tropa na origem.
+- Cartas simplificadas: uma por turno com conquista, trocar três quaisquer por reforços de valor crescente, troca obrigatória a partir de cinco no início do turno. Sem símbolos individuais nem missões secretas nesta versão.
+- Vitória: controlar 42 territórios. Derrota: perder todos.
+- Progresso local automático; a versão anterior tem chave de gravação separada.
 
-## Jogar
-
-Abrir `index.html` num browser moderno (ou servir a raiz por HTTP). A campanha é guardada automaticamente no localStorage do browser. Nova campanha permite escolher uma de quatro nações e substituir o progresso local.
-
-- Mapa fictício: 24 regiões hexagonais, quatro nações equilibradas.
-- Selecionar território próprio, depois um vizinho; atacar ou transferir uma unidade. Para mudar de origem, desmarcar a região atual primeiro.
-- Recrutamento: 12 créditos por unidade.
-- Ataque: até 3 dados contra 2; defesa vence empates; a origem conserva pelo menos uma unidade.
-- Economia: receita por região e nível fiscal; estabilidade afeta a guarnição.
-- Tréguas bilaterais: 30 créditos, válidas no turno atual e nos dois seguintes.
-- Comércio: uma operação por parceiro por turno, requer 10 créditos disponíveis e gera 8 de lucro.
-- Terminar turno: adversários de IA recrutam e atacam, depois começa o novo turno com receita.
-- Vitória: controlar todas as regiões; derrota: perder todas as regiões próprias.
-
-## Roadmap
-
-1. Atlas de maior escala, regiões com terreno, capitais e recursos distintos.
-2. Exércitos especializados, logística, investigação e infraestruturas.
-3. Diplomacia avançada: alianças negociadas, comércio de recursos e reputação.
-4. Multiplayer online com estado autoritativo, salas privadas, autenticação e validação de ações no servidor.
-5. Cenários, dificuldade, tutorial, estatísticas e integração opcional com EDGY Game Hub.
+## Testes
+Motor validado: 42 territórios ligados, adjacência simétrica, bónus continentais, 2–6 jogadores, fortificação, defesa em empate e 100 simulações automáticas. Validação visual num browser real ainda pendente.
 
 ## Publicação
+Settings → Pages → Deploy from a branch → main / (root). Ativação de GitHub Pages independente dos commits.
 
-Para GitHub Pages: Settings → Pages → Deploy from a branch → main / (root). A ativação da publicação é independente dos commits. Não é necessário backend para a campanha local.
-
-## Estado de validação
-
-Motor verificado em testes de equilíbrio inicial, adjacência simétrica, bloqueio por trégua, empate favorável à defesa e 100 campanhas simuladas de até 30 turnos. Teste visual e interação num browser real ainda pendentes.
+## Próximos passos
+Mapa com geografia mais detalhada, escolha de tropas após conquista, cartas com símbolos e missões secretas, níveis de IA, animações, zoom/pan, modo local entre humanos e multiplayer online.
