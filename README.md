@@ -1,6 +1,6 @@
 # EDGY Nations — World Domination
 
-Alpha 0.5 — Battlefield. Jogo de conquista mundial por turnos inspirado no RISK clássico, com identidade visual própria. Sem dependências externas; abrir index.html num browser moderno.
+Alpha 0.6 — Local Multiplayer. Jogo de conquista mundial por turnos inspirado no RISK clássico, com identidade visual própria. Sem dependências externas; abrir index.html num browser moderno.
 
 ## Jogar
 
@@ -26,7 +26,7 @@ Settings → Pages → Deploy from a branch → main / (root). Ativação de Git
 
 ## Próximos passos
 
-Modo local entre humanos, multiplayer online com validação autoritativa, estatísticas acumuladas e rankings.
+Multiplayer online com validação autoritativa, estatísticas acumuladas e rankings.
 
 ## Battlefield 0.5
 
@@ -36,3 +36,11 @@ Modo local entre humanos, multiplayer online com validação autoritativa, estat
 - Relatório final com ataques, conquistas, perdas, tropas inimigas abatidas e máximo de territórios. Estatísticas de partidas antigas começam a contar a partir da migração.
 - Durante a resolução da IA as ações do jogador ficam bloqueadas. A gravação guarda um checkpoint imediatamente anterior ao turno da IA; recarregar a página nesse período reinicia a resolução a partir desse ponto (os dados podem sair diferentes). A gravação final ocorre após a sequência.
 - Validação: 100 simulações do motor com eventos, conservação do baralho, render inicial em DOM simulado e teste assíncrono de checkpoint, bloqueio, avanço do turno e salto de animações. Teste visual e áudio em browser real ainda pendentes.
+
+## Multiplayer local 0.6
+
+- 2–6 humanos no mesmo dispositivo, até 6 participantes totais; lugares restantes preenchidos por bots. Nomes personalizados e cores distintas (seleção da primeira cor; restantes atribuídas automaticamente).
+- Passagem de dispositivo com ecrã de confirmação; cartas ocultas durante a passagem e turno de bots, e ao reabrir uma partida local. Privacidade de interface, não segurança contra inspeção do armazenamento local.
+- Reforços, ataques, cartas, fortificações e estatísticas separados por jogador. Ordem circular, jogadores eliminados são ignorados. Bots executam os turnos animados entre humanos. Vitória por domínio mundial, ou fim quando todos os humanos forem eliminados.
+- Missões secretas continuam exclusivas de single-player. Um único espaço de gravação local (nova partida substitui a anterior); modo, jogador ativo, mão e estado de passagem são guardados.
+- Testes: rotação entre três humanos e bot, privacidade das mãos, gravação e recuperação, salto de lugares eliminados, conquista e transferência do segundo jogador, estatísticas individuais, vitória humana/bot e regressão solo. DOM simulado; teste visual real ainda pendente.
