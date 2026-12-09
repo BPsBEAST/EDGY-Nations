@@ -1,6 +1,6 @@
 # EDGY Nations — World Domination
 
-Alpha 0.4 — Campaigns. Jogo de conquista mundial por turnos inspirado no RISK clássico, com identidade visual própria. Sem dependências externas; abrir index.html num browser moderno.
+Alpha 0.5 — Battlefield. Jogo de conquista mundial por turnos inspirado no RISK clássico, com identidade visual própria. Sem dependências externas; abrir index.html num browser moderno.
 
 ## Jogar
 
@@ -26,4 +26,13 @@ Settings → Pages → Deploy from a branch → main / (root). Ativação de Git
 
 ## Próximos passos
 
-Peças militares mais elaboradas, áudio opcional, turnos da IA animados, estatísticas, modo local entre humanos e multiplayer online com validação autoritativa.
+Modo local entre humanos, multiplayer online com validação autoritativa, estatísticas acumuladas e rankings.
+
+## Battlefield 0.5
+
+- Marcadores militares ilustrados: infantaria (1–4 tropas), cavalaria (5–9) e artilharia (10+). Apenas representação visual, sem diferenças nas regras de combate.
+- Turnos da IA animados: reforços, ataques, conquistas e fortificação; painel de adversário ativo, velocidade 1×/2×/4× e opção de saltar animações.
+- Som sintetizado localmente, desligado por defeito, ativável no cabeçalho; sem ficheiros externos. Compatibilidade depende do Web Audio do navegador.
+- Relatório final com ataques, conquistas, perdas, tropas inimigas abatidas e máximo de territórios. Estatísticas de partidas antigas começam a contar a partir da migração.
+- Durante a resolução da IA as ações do jogador ficam bloqueadas. A gravação guarda um checkpoint imediatamente anterior ao turno da IA; recarregar a página nesse período reinicia a resolução a partir desse ponto (os dados podem sair diferentes). A gravação final ocorre após a sequência.
+- Validação: 100 simulações do motor com eventos, conservação do baralho, render inicial em DOM simulado e teste assíncrono de checkpoint, bloqueio, avanço do turno e salto de animações. Teste visual e áudio em browser real ainda pendentes.
