@@ -1,6 +1,6 @@
 # EDGY Nations — World Domination
 
-Alpha 0.6 — Local Multiplayer. Jogo de conquista mundial por turnos inspirado no RISK clássico, com identidade visual própria. Sem dependências externas; abrir index.html num browser moderno.
+Alpha 0.7 — Online P2P. Jogo de conquista mundial por turnos inspirado no RISK clássico, com identidade visual própria. Solo/local não têm dependências externas. Online usa PeerJS 1.5.5 para estabelecer ligações WebRTC. Abrir index.html num browser moderno.
 
 ## Jogar
 
@@ -26,7 +26,7 @@ Settings → Pages → Deploy from a branch → main / (root). Ativação de Git
 
 ## Próximos passos
 
-Multiplayer online com validação autoritativa, estatísticas acumuladas e rankings.
+Polimento da ligação online e testes reais entre dispositivos.
 
 ## Battlefield 0.5
 
@@ -44,3 +44,12 @@ Multiplayer online com validação autoritativa, estatísticas acumuladas e rank
 - Reforços, ataques, cartas, fortificações e estatísticas separados por jogador. Ordem circular, jogadores eliminados são ignorados. Bots executam os turnos animados entre humanos. Vitória por domínio mundial, ou fim quando todos os humanos forem eliminados.
 - Missões secretas continuam exclusivas de single-player. Um único espaço de gravação local (nova partida substitui a anterior); modo, jogador ativo, mão e estado de passagem são guardados.
 - Testes: rotação entre três humanos e bot, privacidade das mãos, gravação e recuperação, salto de lugares eliminados, conquista e transferência do segundo jogador, estatísticas individuais, vitória humana/bot e regressão solo. DOM simulado; teste visual real ainda pendente.
+
+## Multiplayer online 0.7 — sem contas / sem Supabase
+
+- Criar sala com 2–6 lugares e partilhar código aleatório de 10 caracteres ou link. Amigos entram com nome e código. Anfitrião inicia quando houver pelo menos dois ligados e pode remover lugares desligados antes de começar.
+- PeerJS Cloud faz sinalização; dados da partida circulam via WebRTC. Sem servidor de jogo próprio, contas ou base de dados. A página online não chama Supabase.
+- Anfitrião valida turno, revisão, propriedade, quantidade, fronteiras, cartas e fortificação; lança dados e distribui visões individuais (cada convidado recebe apenas a própria mão). O anfitrião é de confiança; não é anti-cheat competitivo.
+- Reconexão do convidado com token aleatório guardado no browser, enquanto a sala existir. Fechar/recarregar página do anfitrião termina a sala. Se alguém desligar durante a sua vez, aguarda reconexão. Redes restritivas podem bloquear WebRTC sem TURN; sinalização externa sem garantia de disponibilidade.
+- Online: domínio mundial, 2–6 humanos, sem bots nem missões. Solo/local mantêm o progresso anterior.
+- Testes: 100 partidas simuladas, invariantes de cartas e tropas, validação de ações, privacidade de snapshots e simulação de canais para lobby, remoção, reconexão e rejeição fora de turno. Falta teste WebRTC real entre dispositivos.
