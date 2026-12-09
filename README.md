@@ -1,6 +1,6 @@
 # EDGY Nations — World Domination
 
-Alpha 0.7 — Online P2P. Jogo de conquista mundial por turnos inspirado no RISK clássico, com identidade visual própria. Solo/local não têm dependências externas. Online usa PeerJS 1.5.5 para estabelecer ligações WebRTC. Abrir index.html num browser moderno.
+Alpha 0.8 — Online P2P Recovery. Jogo de conquista mundial por turnos inspirado no RISK clássico, com identidade visual própria. Solo/local não têm dependências externas. Online usa PeerJS 1.5.5 para estabelecer ligações WebRTC. Abrir index.html num browser moderno.
 
 ## Jogar
 
@@ -50,6 +50,14 @@ Polimento da ligação online e testes reais entre dispositivos.
 - Criar sala com 2–6 lugares e partilhar código aleatório de 10 caracteres ou link. Amigos entram com nome e código. Anfitrião inicia quando houver pelo menos dois ligados e pode remover lugares desligados antes de começar.
 - PeerJS Cloud faz sinalização; dados da partida circulam via WebRTC. Sem servidor de jogo próprio, contas ou base de dados. A página online não chama Supabase.
 - Anfitrião valida turno, revisão, propriedade, quantidade, fronteiras, cartas e fortificação; lança dados e distribui visões individuais (cada convidado recebe apenas a própria mão). O anfitrião é de confiança; não é anti-cheat competitivo.
-- Reconexão do convidado com token aleatório guardado no browser, enquanto a sala existir. Fechar/recarregar página do anfitrião termina a sala. Se alguém desligar durante a sua vez, aguarda reconexão. Redes restritivas podem bloquear WebRTC sem TURN; sinalização externa sem garantia de disponibilidade.
+- Reconexão do convidado com token aleatório guardado no browser, enquanto a sala existir. Fechar/recarregar página do anfitrião interrompe a ligação; pode recuperar a última sala guardada no mesmo navegador, com o mesmo código, se o serviço de sinalização libertar o identificador. Os convidados reconectam com o token anterior. O anfitrião pode passar o turno de um convidado desligado. Redes restritivas podem bloquear WebRTC sem TURN; sinalização externa sem garantia de disponibilidade.
 - Online: domínio mundial, 2–6 humanos, sem bots nem missões. Solo/local mantêm o progresso anterior.
 - Testes: 100 partidas simuladas, invariantes de cartas e tropas, validação de ações, privacidade de snapshots e simulação de canais para lobby, remoção, reconexão e rejeição fora de turno. Falta teste WebRTC real entre dispositivos.
+
+## Alpha 0.8 — Recovery & Polish
+
+- Cópia local do anfitrião após cada alteração de estado, com validação da gravação. Recuperar a minha sala restaura o último estado, incluindo cartas, tropas, ronda e fase. Só é guardada a última sala; criar outra pede confirmação. Sem contas, Supabase ou armazenamento remoto.
+- Reconexão com o mesmo código e identidade local; confirmação de pedidos por identificador e rejeição de revisões antigas, prevenindo execução duplicada de ações reenviadas com a revisão anterior.
+- Passagem manual do turno de convidados desligados pelo anfitrião, com confirmação. Mantém as tropas já colocadas e os territórios já conquistados; os reforços ainda não colocados perdem-se e a transferência pendente fica no mínimo já aplicado.
+- Barra de turno, indicação de ligação, zoom centrado, reset, arrastar mapa, ecrã inteiro (quando suportado), cartas ilustradas, sugestão de trio e valor da próxima troca.
+- Testes simulados: recuperação válida e rejeição de baralho corrompido, confirmação de ação, rejeição de pedido repetido, recuperação de estado, reconexão de convidado, passagem de turno desligado e isolamento das cartas. O transporte WebRTC real, disponibilidade do serviço de sinalização e a renderização visual continuam por testar em dois dispositivos.
